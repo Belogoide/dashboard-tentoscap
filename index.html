@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#191919">
+<title>TentosCap | Painel de Operações</title>
+<style>
+:root{--gold:#FFB71B;--white:#FFFFFF;--black:#191919;--muted:#aaa;--panel:#242424;--line:#3a3a3a}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--black);color:var(--white);font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column;padding:2.2vh 2.5vw}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--gold);padding:0 0 1.8vh;margin-bottom:2vh}
+.brand{font-size:clamp(20px,2vw,34px);font-weight:800;letter-spacing:.04em}.brand span{color:var(--gold)}
+.meta{text-align:right;color:var(--muted);font-size:clamp(11px,.9vw,15px);line-height:1.6}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+.slide{display:none;flex:1;min-height:0}.slide.active{display:flex;flex-direction:column}
+h1{font-size:clamp(24px,2.4vw,42px);margin:0 0 2vh;font-weight:700}
+.placeholder{flex:1;display:flex;align-items:center;justify-content:center;border:1px dashed #5a5a5a;border-radius:12px;background:var(--panel);color:var(--muted);font-size:clamp(16px,1.5vw,25px);text-align:center;padding:3vw}
+footer{display:flex;align-items:center;justify-content:space-between;margin-top:1.5vh;color:var(--muted);font-size:clamp(10px,.8vw,14px)}
+.dots{display:flex;gap:8px}.dot{width:9px;height:9px;border-radius:50%;background:#555}.dot.active{background:var(--gold)}
+@media (max-aspect-ratio:4/3){body{padding:2vh 3vw}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">TENTOS<span>CAP</span> <span style="color:#fff;font-weight:400">| OPERAÇÕES</span></div>
+  <div class="meta"><div id="clock">--:--:--</div><div id="updated">Prévia estrutural</div></div>
+</header>
+<main>
+  <section class="slide active"><h1>Visão Geral</h1><div class="placeholder">Estrutura inicial do painel.<br>Indicadores serão preenchidos após a análise das abas Base Diario, Automatic e Grafico Diario.</div></section>
+  <section class="slide"><h1>Produção</h1><div class="placeholder">Área reservada aos indicadores de produção e volume.</div></section>
+  <section class="slide"><h1>Desempenho</h1><div class="placeholder">Área reservada aos indicadores de desempenho.</div></section>
+  <section class="slide"><h1>Evolução Diária</h1><div class="placeholder">Área reservada à evolução histórica e comparativos diários.</div></section>
+</main>
+<footer><span>Atualização de dados prevista: diariamente às 09h</span><div class="dots" id="dots"><i class="dot active"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><span id="slideLabel">1 / 4</span></footer>
+<script>
+const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('.dot')];
+let current=0;
+function show(n){slides[current].classList.remove('active');dots[current].classList.remove('active');current=n%slides.length;slides[current].classList.add('active');dots[current].classList.add('active');document.getElementById('slideLabel').textContent=(current+1)+' / '+slides.length}
+setInterval(()=>show(current+1),20000);
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('pt-BR');}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
